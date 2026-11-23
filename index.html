@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+"<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
@@ -1842,7 +1842,44 @@ alt="">
 
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+  const sortSelect = document.querySelector("#products .sorting select");
+  const productsContainer = document.querySelector("#products .perfume-products");
+
+  if (!sortSelect || !productsContainer) return;
+
+  const originalProducts = Array.from(
+    productsContainer.querySelectorAll(".perfume-card")
+  );
+
+  sortSelect.addEventListener("change", function () {
+
+    if (this.selectedIndex === 0) {
+      originalProducts.forEach(product => {
+        productsContainer.appendChild(product);
+      });
+      return;
+    }
+
+    const shuffledProducts = [...originalProducts];
+
+    for (let i = shuffledProducts.length - 1; i > 0; i--) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+
+      [shuffledProducts[i], shuffledProducts[randomIndex]] =
+      [shuffledProducts[randomIndex], shuffledProducts[i]];
+    }
+
+    shuffledProducts.forEach(product => {
+      productsContainer.appendChild(product);
+    });
+
+  });
+
+});
+</script>
 </body>
 
 </html>
