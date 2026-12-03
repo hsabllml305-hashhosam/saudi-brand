@@ -1880,6 +1880,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selects = document.querySelectorAll("#products .sorting select");
+    const categorySelect = selects[1];
+    const cards = document.querySelectorAll("#products .perfume-card");
+
+    if (!categorySelect || !cards.length) return;
+
+    const categories = {
+
+        "عطور رجالية": [
+            "عطر دريمز بالا",
+            "عطر نايس",
+            "عطر ستار",
+            "SAPPHIRE LEATHER",
+            "عطر سكاي",
+            "عطر كلاود",
+            "عطر BLUE DIAMOND AQUA",
+            "عطر jasas",
+            "عطر AURA",
+            "عطر كليكات",
+            "عطر اريس",
+            "عطر حاكم",
+            "عطر بلاك سكريت",
+            "عطر فرانكيل",
+            "عطر إبراهيم القرشي"
+        ],
+
+        "عطور شرقية": [
+            "عطر جساس",
+            "عطر اريس",
+            "عطر حاكم",
+            "عطر كحيلان",
+            "دايموند انسنس"
+        ],
+
+        "عطور للجنسين": [
+            "عطر روشن",
+            "عطر منايا"
+        ],
+
+        "عطور نسائية": [
+            "عطر La"
+        ],
+
+        "عطور فرنسية": [
+            "عطر خيال",
+            "عطر BLUE DIAMOND AQUA",
+            "SAPPHIRE LEATHER"
+        ]
+
+    };
+
+    categorySelect.addEventListener("change", function () {
+
+        const selected = this.value.trim();
+
+        cards.forEach(function (card) {
+
+            const name = card.dataset.product.trim();
+
+            if (selected === "جميع العطور") {
+                card.style.display = "";
+                return;
+            }
+
+            const allowed = categories[selected] || [];
+
+            card.style.display = allowed.includes(name) ? "" : "none";
+
+        });
+
+    });
+
+});
+</script>
 </body>
 
 </html>
